@@ -2,7 +2,8 @@
 <html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" id="meta-theme-color" content="#FFF5F8">
     <title>Buku Angket & Mutaba'ah Harian Coquette</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,22 +16,23 @@
                         ballet: {
                             bg: '#FFF5F8',
                             card: '#FFFFFF',
-                            primary: '#D47395',
+                            primary: '#D45D88',
                             secondary: '#FFC0CB',
                             accent: '#FF69B4',
-                            text: '#4A3B4C',
-                            muted: '#947D97',
-                            border: '#FFE4E9'
+                            text: '#3F2D42',
+                            muted: '#7E6482',
+                            border: '#F9D6E2'
                         },
                         velvet: {
-                            bg: '#171016',
-                            card: '#241922',
-                            primary: '#E06D8C',
-                            secondary: '#C75B7A',
-                            accent: '#F38BA8',
-                            text: '#F8EBF1',
-                            muted: '#B89CA8',
-                            border: '#452D3F'
+                            bg: '#160E15',
+                            card: '#251824',
+                            surface: '#2F1F2E',
+                            primary: '#F48FB1',
+                            secondary: '#D96B90',
+                            accent: '#FF9EBB',
+                            text: '#FFF0F6',
+                            muted: '#D8BACB',
+                            border: '#4F3248'
                         }
                     },
                     fontFamily: {
@@ -43,15 +45,55 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            color-scheme: light;
         }
+        html.dark {
+            color-scheme: dark;
+        }
+        html, body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Coquette Ribbon / Bow Seamless Wallpaper (Light Mode) */
+        .ribbon-wallpaper {
+            background-color: #FFF5F8;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 192, 203, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(244, 143, 177, 0.2) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23D45D88' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.22'%3E%3C!-- Bow 1 --%3E%3Cg transform='translate(38 36) rotate(-14)'%3E%3Cpath fill='%23FFB6C9' fill-opacity='0.45' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23FFB6C9' fill-opacity='0.45' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-6 12 -11 19 -15 24'/%3E%3Cpath d='M2 3 C6 12 11 19 15 24'/%3E%3Ccircle cx='0' cy='1' r='3.5' fill='%23F48FB1' fill-opacity='0.7'/%3E%3C/g%3E%3C!-- Bow 2 --%3E%3Cg transform='translate(118 112) rotate(12)'%3E%3Cpath fill='%23FFB6C9' fill-opacity='0.45' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23FFB6C9' fill-opacity='0.45' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-6 12 -11 19 -15 24'/%3E%3Cpath d='M2 3 C6 12 11 19 15 24'/%3E%3Ccircle cx='0' cy='1' r='3.5' fill='%23F48FB1' fill-opacity='0.7'/%3E%3C/g%3E%3C!-- Mini Bow 3 --%3E%3Cg transform='translate(122 34) scale(0.68) rotate(18)'%3E%3Cpath fill='%23FFC8D8' fill-opacity='0.5' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23FFC8D8' fill-opacity='0.5' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-5 11 -9 17 -12 21'/%3E%3Cpath d='M2 3 C5 11 9 17 12 21'/%3E%3Ccircle cx='0' cy='1' r='3.2' fill='%23E87CA3' fill-opacity='0.7'/%3E%3C/g%3E%3C!-- Mini Bow 4 --%3E%3Cg transform='translate(38 122) scale(0.68) rotate(-18)'%3E%3Cpath fill='%23FFC8D8' fill-opacity='0.5' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23FFC8D8' fill-opacity='0.5' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-5 11 -9 17 -12 21'/%3E%3Cpath d='M2 3 C5 11 9 17 12 21'/%3E%3Ccircle cx='0' cy='1' r='3.2' fill='%23E87CA3' fill-opacity='0.7'/%3E%3C/g%3E%3C!-- Sparkles & Dots --%3E%3Cpath d='M80 18 L82 22 L86 24 L82 26 L80 30 L78 26 L74 24 L78 22 Z' fill='%23F48FB1' stroke='none' opacity='0.6'/%3E%3Cpath d='M80 80 L81.5 83 L84.5 84.5 L81.5 86 L80 89 L78.5 86 L75.5 84.5 L78.5 83 Z' fill='%23D45D88' stroke='none' opacity='0.45'/%3E%3Ccircle cx='14' cy='78' r='2' fill='%23F48FB1' stroke='none' opacity='0.5'/%3E%3Ccircle cx='146' cy='74' r='2' fill='%23F48FB1' stroke='none' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, auto, 160px 160px;
+            background-attachment: fixed;
+        }
+
+        /* Coquette Ribbon / Bow Seamless Wallpaper (Dark Mode - Velvet Rose) */
+        .dark .ribbon-wallpaper {
+            background-color: #160E15;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(244, 143, 177, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(217, 107, 144, 0.12) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23F48FB1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.22'%3E%3C!-- Bow 1 --%3E%3Cg transform='translate(38 36) rotate(-14)'%3E%3Cpath fill='%23F48FB1' fill-opacity='0.25' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23F48FB1' fill-opacity='0.25' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-6 12 -11 19 -15 24'/%3E%3Cpath d='M2 3 C6 12 11 19 15 24'/%3E%3Ccircle cx='0' cy='1' r='3.5' fill='%23FF9EBB' fill-opacity='0.6'/%3E%3C/g%3E%3C!-- Bow 2 --%3E%3Cg transform='translate(118 112) rotate(12)'%3E%3Cpath fill='%23F48FB1' fill-opacity='0.25' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23F48FB1' fill-opacity='0.25' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-6 12 -11 19 -15 24'/%3E%3Cpath d='M2 3 C6 12 11 19 15 24'/%3E%3Ccircle cx='0' cy='1' r='3.5' fill='%23FF9EBB' fill-opacity='0.6'/%3E%3C/g%3E%3C!-- Mini Bow 3 --%3E%3Cg transform='translate(122 34) scale(0.68) rotate(18)'%3E%3Cpath fill='%23D96B90' fill-opacity='0.3' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23D96B90' fill-opacity='0.3' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-5 11 -9 17 -12 21'/%3E%3Cpath d='M2 3 C5 11 9 17 12 21'/%3E%3Ccircle cx='0' cy='1' r='3.2' fill='%23F48FB1' fill-opacity='0.6'/%3E%3C/g%3E%3C!-- Mini Bow 4 --%3E%3Cg transform='translate(38 122) scale(0.68) rotate(-18)'%3E%3Cpath fill='%23D96B90' fill-opacity='0.3' d='M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -6 8 0 2 Z'/%3E%3Cpath fill='%23D96B90' fill-opacity='0.3' d='M0 0 C10 -12 24 -10 22 2 C20 12 6 8 0 2 Z'/%3E%3Cpath d='M-2 3 C-5 11 -9 17 -12 21'/%3E%3Cpath d='M2 3 C5 11 9 17 12 21'/%3E%3Ccircle cx='0' cy='1' r='3.2' fill='%23F48FB1' fill-opacity='0.6'/%3E%3C/g%3E%3C!-- Sparkles & Dots --%3E%3Cpath d='M80 18 L82 22 L86 24 L82 26 L80 30 L78 26 L74 24 L78 22 Z' fill='%23FF9EBB' stroke='none' opacity='0.55'/%3E%3Cpath d='M80 80 L81.5 83 L84.5 84.5 L81.5 86 L80 89 L78.5 86 L75.5 84.5 L78.5 83 Z' fill='%23F48FB1' stroke='none' opacity='0.45'/%3E%3Ccircle cx='14' cy='78' r='2' fill='%23FF9EBB' stroke='none' opacity='0.45'/%3E%3Ccircle cx='146' cy='74' r='2' fill='%23FF9EBB' stroke='none' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, auto, 160px 160px;
+            background-attachment: fixed;
+        }
+
+        /* Better scrolling on mobile devices */
+        @media (max-width: 768px) {
+            .ribbon-wallpaper,
+            .dark .ribbon-wallpaper {
+                background-attachment: scroll;
+            }
+        }
+
         .coquette-border {
-            border: 2px dashed rgba(212, 115, 149, 0.4);
+            border: 2px dashed rgba(212, 93, 136, 0.4);
         }
         .dark .coquette-border {
-            border: 2px dashed rgba(224, 109, 140, 0.3);
+            border: 2px dashed rgba(244, 143, 177, 0.35);
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -61,201 +103,206 @@
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #FFC0CB;
+            background: #F4A7C1;
             border-radius: 10px;
         }
         .dark ::-webkit-scrollbar-thumb {
-            background: #452D3F;
+            background: #5E3B56;
         }
         .coquette-shadow {
-            box-shadow: 0 10px 30px -5px rgba(212, 115, 149, 0.12);
+            box-shadow: 0 10px 30px -6px rgba(212, 93, 136, 0.14);
+        }
+        .dark .coquette-shadow {
+            box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(244, 143, 177, 0.08);
         }
     </style>
 </head>
-<body class="bg-ballet-bg dark:bg-velvet-bg text-ballet-text dark:text-velvet-text min-h-full flex flex-col transition-colors duration-300">
+<body class="ribbon-wallpaper text-ballet-text dark:text-velvet-text min-h-full flex flex-col transition-colors duration-300">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md border-b border-ballet-border dark:border-velvet-border px-4 py-3 shadow-xs">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('dashboard')">
-                <span class="text-xl group-hover:scale-110 transition-transform">🎀</span>
-                <div>
-                    <h1 class="font-bold text-sm sm:text-base tracking-tight text-ballet-primary dark:text-velvet-primary">Buku Angket Harian</h1>
-                    <p class="text-[10px] text-ballet-muted dark:text-velvet-muted">Edisi Coquette Cantik ✨</p>
+    <!-- Top Navigation Bar (Responsive for Mobile, Tablet & Desktop) -->
+    <header class="sticky top-0 z-40 bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md border-b border-ballet-border dark:border-velvet-border px-3 sm:px-4 py-2.5 sm:py-3 shadow-sm">
+        <div class="max-w-4xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+            <!-- Brand -->
+            <div class="flex items-center gap-2 cursor-pointer group min-w-0" onclick="switchTab('dashboard')">
+                <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform shrink-0">🎀</span>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm sm:text-base tracking-tight text-ballet-primary dark:text-velvet-primary truncate">Buku Angket Harian</h1>
+                    <p class="text-[10px] sm:text-[11px] text-ballet-muted dark:text-velvet-muted truncate">Edisi Coquette Cantik ✨</p>
                 </div>
             </div>
 
-            <!-- Minimal Clean Tabs -->
-            <div class="flex items-center bg-ballet-bg dark:bg-velvet-bg p-1 rounded-full border border-ballet-border dark:border-velvet-border">
-                <button id="tab-dashboard" onclick="switchTab('dashboard')" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs">
-                    Dashboard
+            <!-- Action Buttons (Right on Desktop, Top-Right on Mobile) -->
+            <div class="flex items-center gap-2 sm:order-3 shrink-0">
+                <button onclick="toggleTheme()" class="p-2.5 rounded-full bg-ballet-secondary/25 dark:bg-velvet-surface hover:bg-ballet-secondary/45 dark:hover:bg-velvet-border border border-ballet-border/70 dark:border-velvet-border transition-colors" title="Ganti Tema" aria-label="Ganti Tema">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4 text-ballet-primary dark:text-velvet-primary"></i>
                 </button>
-                <button id="tab-daily" onclick="switchTab('daily')" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary">
-                    Mutaba'ah
+                <button onclick="openAuthOrProfile()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-ballet-primary/15 dark:bg-velvet-primary/20 hover:bg-ballet-primary/25 dark:hover:bg-velvet-primary/30 text-ballet-primary dark:text-velvet-text border border-ballet-primary/20 dark:border-velvet-primary/30 text-xs font-semibold transition-colors">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-ballet-primary dark:text-velvet-primary"></i>
+                    <span id="account-label" class="max-w-[90px] sm:max-w-[140px] truncate">Masuk Akun</span>
                 </button>
             </div>
 
-            <div class="flex items-center gap-2">
-                <button onclick="toggleTheme()" class="p-2.5 rounded-full bg-ballet-secondary/10 hover:bg-ballet-secondary/30 dark:hover:bg-velvet-secondary/30 transition-colors" title="Ganti Tema">
-                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4 text-ballet-primary dark:text-velvet-primary"></i>
+            <!-- Minimal Clean Tabs (Full width row on Mobile, Centered on Tablet/Desktop) -->
+            <div class="w-full sm:w-auto sm:order-2 flex items-center bg-ballet-bg/90 dark:bg-velvet-bg/90 p-1 rounded-full border border-ballet-border dark:border-velvet-border">
+                <button id="tab-dashboard" onclick="switchTab('dashboard')" class="flex-1 sm:flex-initial px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-text bg-ballet-card dark:bg-velvet-surface shadow-sm">
+                    Dashboard
                 </button>
-                <button onclick="openAuthOrProfile()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ballet-primary/10 dark:bg-velvet-primary/10 hover:bg-ballet-primary/20 text-ballet-primary dark:text-velvet-primary text-xs font-semibold transition-colors">
-                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                    <span id="account-label" class="hidden sm:inline">Masuk Akun</span>
+                <button id="tab-daily" onclick="switchTab('daily')" class="flex-1 sm:flex-initial px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary dark:hover:text-velvet-primary">
+                    Mutaba'ah
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 pb-24 space-y-6">
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 space-y-5 sm:space-y-6">
 
         <!-- VIEW 1: DASHBOARD -->
-        <section id="view-dashboard" class="space-y-6">
-            <div class="bg-gradient-to-br from-white to-pink-50/60 dark:from-velvet-card dark:to-pink-950/20 p-6 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow relative overflow-hidden">
-                <div class="absolute -right-4 -bottom-4 text-8xl opacity-10 select-none pointer-events-none">🎀</div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 text-[11px] font-bold mb-3">
+        <section id="view-dashboard" class="space-y-5 sm:space-y-6">
+            <div class="bg-gradient-to-br from-white/95 to-pink-50/90 dark:from-velvet-card/95 dark:to-pink-950/60 backdrop-blur-md p-5 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-8xl opacity-10 dark:opacity-15 select-none pointer-events-none">🎀</div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/90 dark:bg-pink-500/20 text-pink-800 dark:text-pink-200 border border-pink-200/70 dark:border-pink-400/30 text-[11px] font-bold mb-3">
                     <span>✨ Catatan Ibadah & Hati Bestie</span>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-ballet-text dark:text-velvet-text">
                     Halo, <span id="dash-user-name" class="text-ballet-primary dark:text-velvet-primary">Sahabat Cantik</span>! 🎀
                 </h2>
-                <p class="text-xs sm:text-sm text-ballet-muted dark:text-velvet-muted mb-5 max-w-xl">
+                <p class="text-xs sm:text-sm text-ballet-muted dark:text-velvet-muted mb-5 max-w-xl leading-relaxed">
                     Senang rasanya melihatmu kembali. Yuk lanjut bikin hari ini makin berkah dengan mutaba'ah harian dan senyum manis! 🌸
                 </p>
-                <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="switchTab('daily')" class="px-5 py-2.5 rounded-2xl bg-ballet-primary hover:bg-ballet-primary/90 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all flex items-center gap-2">
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+                    <button onclick="switchTab('daily')" class="justify-center px-5 py-2.5 rounded-2xl bg-ballet-primary dark:bg-velvet-secondary hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/25 transition-all flex items-center gap-2">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                         Isi Catatan Hari Ini
                     </button>
-                    <button onclick="openAuthOrProfile()" class="px-4 py-2.5 rounded-2xl border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary text-xs font-semibold hover:bg-ballet-primary/5 transition-all flex items-center gap-2">
-                        <i data-lucide="cloud" class="w-4 h-4"></i>
+                    <button onclick="openAuthOrProfile()" class="justify-center px-4 py-2.5 rounded-2xl bg-white/70 dark:bg-velvet-surface/90 border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-text text-xs sm:text-sm font-semibold hover:bg-ballet-primary/10 dark:hover:bg-velvet-border/70 transition-all flex items-center gap-2">
+                        <i data-lucide="cloud" class="w-4 h-4 text-ballet-primary dark:text-velvet-primary"></i>
                         <span id="dash-login-cta-text">Login / Daftar Akun</span>
                     </button>
                 </div>
             </div>
 
             <!-- Al-Kahf Banner -->
-            <div id="dash-alkahf-banner" class="hidden bg-gradient-to-r from-pink-100/90 to-rose-100/90 dark:from-pink-950/40 dark:to-rose-950/40 p-4 sm:p-5 rounded-3xl border border-pink-300/80 dark:border-pink-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 coquette-shadow">
-                <div class="flex items-start gap-3.5">
-                    <span class="text-3xl">✨</span>
+            <div id="dash-alkahf-banner" class="hidden bg-gradient-to-r from-pink-100/95 to-rose-100/95 dark:from-pink-950/85 dark:to-rose-950/85 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-pink-300/80 dark:border-pink-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 coquette-shadow">
+                <div class="flex items-start gap-3">
+                    <span class="text-3xl shrink-0">✨</span>
                     <div>
-                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-200">Jum'at Berkah! Jangan Lupa Al-Kahf 🎀</h4>
-                        <p class="text-[11px] sm:text-xs text-pink-700 dark:text-pink-300">Yuk sempurnakan hari Jum'at dengan membaca Surah Al-Kahf & perbanyak shalawat.</p>
+                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-100">Jum'at Berkah! Jangan Lupa Al-Kahf 🎀</h4>
+                        <p class="text-[11px] sm:text-xs text-pink-800 dark:text-pink-200/90 mt-0.5">Yuk sempurnakan hari Jum'at dengan membaca Surah Al-Kahf & perbanyak shalawat.</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <input type="number" id="dash-alkahf-ayat" min="1" max="110" placeholder="Ayat (1-110)" class="w-32 px-3 py-2 text-xs rounded-2xl bg-white dark:bg-velvet-card border border-pink-300 dark:border-pink-700 focus:outline-none" onchange="updateDashAlkahfAyat(this.value)">
-                    <button id="dash-alkahf-btn" onclick="toggleDashAlkahf()" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap">
+                <div class="flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                    <input type="number" id="dash-alkahf-ayat" min="1" max="110" placeholder="Ayat (1-110)" class="w-full sm:w-32 px-3.5 py-2 text-sm sm:text-xs rounded-2xl bg-white dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-pink-300 dark:border-pink-400/40 focus:outline-none focus:ring-2 focus:ring-pink-400/40" onchange="updateDashAlkahfAyat(this.value)">
+                    <button id="dash-alkahf-btn" onclick="toggleDashAlkahf()" class="px-4 py-2.5 sm:py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap">
                         Sudah Al-Kahf ✓
                     </button>
                 </div>
             </div>
 
             <!-- Stats Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
-                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Total Hari Istiqomah</div>
-                    <div id="stat-total-days" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 Hari</div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+                <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] sm:text-[11px] uppercase font-bold tracking-wider mb-1">Total Hari Istiqomah</div>
+                    <div id="stat-total-days" class="text-xl sm:text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 Hari</div>
                 </div>
-                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
-                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Sholat Tepat Waktu</div>
-                    <div id="stat-total-prayers" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 / 0</div>
+                <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] sm:text-[11px] uppercase font-bold tracking-wider mb-1">Sholat Tepat Waktu</div>
+                    <div id="stat-total-prayers" class="text-xl sm:text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 / 0</div>
                 </div>
-                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
-                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Berjamaah & Mushola</div>
-                    <div id="stat-total-jamaah" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0</div>
+                <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] sm:text-[11px] uppercase font-bold tracking-wider mb-1">Berjamaah & Mushola</div>
+                    <div id="stat-total-jamaah" class="text-xl sm:text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0</div>
                 </div>
-                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
-                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Rata-rata Skor Harian</div>
-                    <div id="stat-avg-score" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0.0</div>
+                <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] sm:text-[11px] uppercase font-bold tracking-wider mb-1">Rata-rata Skor Harian</div>
+                    <div id="stat-avg-score" class="text-xl sm:text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0.0</div>
                 </div>
             </div>
 
             <!-- Recent History -->
-            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+            <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-sm sm:text-base text-ballet-text dark:text-velvet-text flex items-center gap-2">
                         <span>📖</span> Riwayat Mutaba'ah Terbaru
                     </h3>
-                    <span id="sync-text" class="text-[11px] px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300 font-semibold">Tersimpan</span>
+                    <span id="sync-text" class="text-[11px] px-3 py-1 rounded-full bg-pink-100/90 text-pink-800 dark:bg-pink-500/20 dark:text-pink-200 border border-pink-200/60 dark:border-pink-400/30 font-semibold">Tersimpan</span>
                 </div>
                 <div id="recent-history-list" class="space-y-2.5"></div>
             </div>
         </section>
 
         <!-- VIEW 2: MUTABA'AH -->
-        <section id="view-daily" class="hidden space-y-6">
-            <div class="bg-ballet-card dark:bg-velvet-card p-4 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-start">
-                    <button onclick="changeDate(-1)" class="p-2.5 rounded-2xl bg-ballet-secondary/20 hover:bg-ballet-secondary/40 text-ballet-primary dark:text-velvet-primary transition-colors">
+        <section id="view-daily" class="hidden space-y-5 sm:space-y-6">
+            <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-3.5 sm:p-4 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 justify-between sm:justify-start">
+                    <button onclick="changeDate(-1)" class="p-2.5 rounded-2xl bg-ballet-secondary/25 dark:bg-velvet-surface hover:bg-ballet-secondary/45 dark:hover:bg-velvet-border text-ballet-primary dark:text-velvet-primary border border-ballet-border/60 dark:border-velvet-border transition-colors" aria-label="Hari Sebelumnya">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     </button>
-                    <input type="date" id="daily-date-picker" onchange="onDatePicked(this.value)" class="px-3.5 py-2 text-xs font-bold rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary focus:outline-none">
-                    <button onclick="changeDate(1)" class="p-2.5 rounded-2xl bg-ballet-secondary/20 hover:bg-ballet-secondary/40 text-ballet-primary dark:text-velvet-primary transition-colors">
+                    <input type="date" id="daily-date-picker" onchange="onDatePicked(this.value)" class="flex-1 sm:flex-initial px-3.5 py-2 text-sm sm:text-xs font-bold rounded-2xl bg-ballet-bg dark:bg-velvet-surface border border-ballet-border dark:border-velvet-border text-ballet-text dark:text-velvet-text focus:outline-none focus:ring-2 focus:ring-ballet-primary/40">
+                    <button onclick="changeDate(1)" class="p-2.5 rounded-2xl bg-ballet-secondary/25 dark:bg-velvet-surface hover:bg-ballet-secondary/45 dark:hover:bg-velvet-border text-ballet-primary dark:text-velvet-primary border border-ballet-border/60 dark:border-velvet-border transition-colors" aria-label="Hari Berikutnya">
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <button id="uzur-toggle-btn" onclick="toggleUzurMode()" class="px-4 py-2 text-xs font-semibold rounded-2xl border border-ballet-border dark:border-velvet-border transition-all flex items-center gap-2">
+                <div class="flex items-center gap-2 justify-end">
+                    <button id="uzur-toggle-btn" onclick="toggleUzurMode()" class="w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 text-xs font-semibold rounded-2xl border border-ballet-border dark:border-velvet-border transition-all flex items-center gap-2">
                         <span>🌿</span> Mode Uzur Syar'i
                     </button>
                 </div>
             </div>
 
-            <div id="daily-alkahf-banner" class="hidden bg-pink-50/80 dark:bg-pink-950/30 p-5 rounded-3xl border border-pink-200 dark:border-pink-800 space-y-3 coquette-shadow">
-                <div class="flex items-center justify-between">
+            <div id="daily-alkahf-banner" class="hidden bg-pink-50/95 dark:bg-pink-950/80 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-pink-200 dark:border-pink-500/40 space-y-3 coquette-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
                         <span class="text-2xl">✨</span>
-                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-200">Surah Al-Kahf (Jum'at Berkah)</h4>
+                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-100">Surah Al-Kahf (Jum'at Berkah)</h4>
                     </div>
-                    <button onclick="setAlkahfFull()" class="text-[11px] font-bold text-pink-600 dark:text-pink-400 hover:underline">Selesai 110 Ayat ✓</button>
+                    <button onclick="setAlkahfFull()" class="text-[11px] font-bold text-pink-700 dark:text-pink-200 hover:underline">Selesai 110 Ayat ✓</button>
                 </div>
-                <div class="flex items-center gap-2.5">
-                    <input type="number" id="daily-alkahf-ayat" min="1" max="110" placeholder="Sampai Ayat Berapa (Cth: 110)" class="w-full px-3.5 py-2 text-xs rounded-2xl bg-white dark:bg-velvet-card border border-pink-300 dark:border-pink-700 focus:outline-none" onchange="updateDailyAlkahfAyat(this.value)">
-                    <button id="daily-alkahf-checkbox" onclick="toggleDailyAlkahfCheck()" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <input type="number" id="daily-alkahf-ayat" min="1" max="110" placeholder="Sampai Ayat Berapa (Cth: 110)" class="w-full px-3.5 py-2.5 sm:py-2 text-sm sm:text-xs rounded-2xl bg-white dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-pink-300 dark:border-pink-400/40 focus:outline-none focus:ring-2 focus:ring-pink-400/40" onchange="updateDailyAlkahfAyat(this.value)">
+                    <button id="daily-alkahf-checkbox" onclick="toggleDailyAlkahfCheck()" class="px-5 py-2.5 sm:py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm">
                         Centang Al-Kahf
                     </button>
                 </div>
             </div>
 
             <!-- Prayers -->
-            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
-                <h3 class="font-bold text-sm sm:text-base flex items-center justify-between">
+            <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base text-ballet-text dark:text-velvet-text flex flex-wrap items-center justify-between gap-2">
                     <span class="flex items-center gap-2">🕌 Ceklis Sholat 5 Waktu</span>
-                    <span id="prayers-status-badge" class="text-[11px] px-3 py-1 rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300 font-semibold">0 / 5 Selesai</span>
+                    <span id="prayers-status-badge" class="text-[11px] px-3 py-1 rounded-full bg-pink-100 text-pink-800 dark:bg-pink-500/20 dark:text-pink-200 border border-pink-200/60 dark:border-pink-400/30 font-semibold">0 / 5 Selesai</span>
                 </h3>
                 <div id="prayers-list-container" class="space-y-3"></div>
             </div>
 
             <!-- Tilawah -->
-            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
-                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+            <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base text-ballet-text dark:text-velvet-text flex items-center gap-2">
                     <span>📖 Surah & Ayat Tilawah Harian</span>
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Nama Surah</label>
-                        <input type="text" id="tilawah-surah" placeholder="Cth: Al-Mulk" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                        <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Nama Surah</label>
+                        <input type="text" id="tilawah-surah" placeholder="Cth: Al-Mulk" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40" oninput="saveTilawahField()">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Dari Ayat</label>
-                        <input type="number" id="tilawah-start" placeholder="Cth: 1" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                        <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Dari Ayat</label>
+                        <input type="number" id="tilawah-start" placeholder="Cth: 1" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40" oninput="saveTilawahField()">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Sampai Ayat Berapa</label>
-                        <input type="number" id="tilawah-end" placeholder="Cth: 30" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                        <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Sampai Ayat Berapa</label>
+                        <input type="number" id="tilawah-end" placeholder="Cth: 30" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40" oninput="saveTilawahField()">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Catatan Murojaah</label>
-                    <input type="text" id="murojaah-note" placeholder="Cth: Lancar di Juz 30" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                    <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Catatan Murojaah</label>
+                    <input type="text" id="murojaah-note" placeholder="Cth: Lancar di Juz 30" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40" oninput="saveTilawahField()">
                 </div>
             </div>
 
             <!-- Moods -->
-            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
-                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+            <div class="bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base text-ballet-text dark:text-velvet-text flex items-center gap-2">
                     <span>🌸 Pilih Mood & Skor Hari Ini</span>
                 </h3>
                 <div id="moods-container" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
@@ -264,53 +311,53 @@
                         <span class="text-ballet-muted dark:text-velvet-muted">Skor Hari Kamu (1 - 10)</span>
                         <span id="score-display" class="text-ballet-primary dark:text-velvet-primary font-bold">8 / 10</span>
                     </div>
-                    <input type="range" id="score-slider" min="1" max="10" value="8" class="w-full accent-ballet-primary cursor-pointer py-1" oninput="updateScore(this.value)">
+                    <input type="range" id="score-slider" min="1" max="10" value="8" class="w-full accent-ballet-primary dark:accent-velvet-primary cursor-pointer py-1" oninput="updateScore(this.value)">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Ruang Curhat & Catatan Harian</label>
-                    <textarea id="journal-text" rows="3" placeholder="Tulis cerita singkat, rasa syukur, atau evaluasi hari ini..." class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none resize-none" oninput="saveJournalText()"></textarea>
+                    <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Ruang Curhat & Catatan Harian</label>
+                    <textarea id="journal-text" rows="3" placeholder="Tulis cerita singkat, rasa syukur, atau evaluasi hari ini..." class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40 resize-none" oninput="saveJournalText()"></textarea>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Auth Modal -->
-    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="bg-ballet-card dark:bg-velvet-card max-w-md w-full p-6 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border shadow-2xl space-y-4 relative">
-            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-ballet-muted hover:text-ballet-primary p-2">
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-ballet-card dark:bg-velvet-card max-w-md w-full p-6 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border shadow-2xl space-y-4 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary dark:hover:text-velvet-primary p-2" aria-label="Tutup">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div class="text-center space-y-1.5">
                 <span class="text-3xl">🎀</span>
-                <h3 id="auth-modal-title" class="text-lg font-bold">Masuk ke Akun Kamu</h3>
+                <h3 id="auth-modal-title" class="text-lg font-bold text-ballet-text dark:text-velvet-text">Masuk ke Akun Kamu</h3>
                 <p id="auth-modal-subtitle" class="text-xs text-ballet-muted dark:text-velvet-muted">Simpan catatan mutaba'ah secara otomatis dan buka dari HP maupun laptop kapan saja.</p>
             </div>
             <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5 pt-2">
                 <div id="name-field-group" class="hidden">
-                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Nama Panggilan</label>
-                    <input type="text" id="auth-name" placeholder="Cth: Salma Cantik" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                    <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1">Nama Panggilan</label>
+                    <input type="text" id="auth-name" placeholder="Cth: Salma Cantik" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Email</label>
-                    <input type="email" id="auth-email" required placeholder="bestie@domain.com" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                    <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1">Email</label>
+                    <input type="email" id="auth-email" required placeholder="bestie@domain.com" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Kata Sandi</label>
-                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                    <label class="block text-xs sm:text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1">Kata Sandi</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm sm:text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-surface text-ballet-text dark:text-velvet-text placeholder:text-ballet-muted/70 dark:placeholder:text-velvet-muted/80 border border-ballet-border dark:border-velvet-border focus:outline-none focus:ring-2 focus:ring-ballet-primary/40">
                 </div>
-                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-2xl bg-ballet-primary hover:bg-ballet-primary/90 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all">
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-2xl bg-ballet-primary dark:bg-velvet-secondary hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/25 transition-all">
                     Masuk & Sinkronkan Data
                 </button>
             </form>
             <div class="text-center pt-3 border-t border-ballet-border dark:border-velvet-border">
-                <span id="auth-switch-text" class="text-xs text-ballet-muted">Belum punya akun?</span>
+                <span id="auth-switch-text" class="text-xs text-ballet-muted dark:text-velvet-muted">Belum punya akun?</span>
                 <button type="button" id="auth-switch-btn" onclick="toggleAuthMode()" class="text-xs font-bold text-ballet-primary dark:text-velvet-primary hover:underline ml-1">Daftar Akun Baru</button>
             </div>
         </div>
     </div>
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
 
     <!-- Script App -->
     <script type="module">
@@ -332,6 +379,9 @@
             onSnapshot,
             collection
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const LOCAL_STORAGE_KEY = 'buku_angket_coquette_records_v1';
+        const THEME_STORAGE_KEY = 'buku_angket_coquette_theme_v1';
 
         function formatDateKey(date) {
             const year = date.getFullYear();
@@ -367,6 +417,48 @@
             { id: 'tired', emoji: '🍵', label: 'Lelah' },
             { id: 'reflection', emoji: '🎀', label: 'Muhasabah' }
         ];
+
+        function loadLocalRecords() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+                        records = parsed;
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.warn("Local storage load error:", e);
+            }
+            return false;
+        }
+
+        function saveLocalRecords() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
+            } catch (e) {
+                console.warn("Local storage save error:", e);
+            }
+        }
+
+        function applyTheme(dark, notify = false) {
+            isDarkMode = dark;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', isDarkMode ? '#160E15' : '#FFF5F8');
+            const themeIcon = document.getElementById('theme-icon');
+            if (themeIcon) {
+                themeIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
+            } catch (e) {}
+            if (notify) {
+                showToast(isDarkMode ? 'Velvet Rose (Mode Gelap) aktif 🌙' : 'Ballet Pink & Bows aktif 🌸', '🎀');
+            }
+        }
 
         function getDayRecord(dateKey) {
             if (!records[dateKey]) {
@@ -406,6 +498,15 @@
         };
 
         window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+                if (savedTheme === 'dark') {
+                    applyTheme(true, false);
+                } else {
+                    applyTheme(false, false);
+                }
+            } catch (e) {}
+
             const datePicker = document.getElementById('daily-date-picker');
             if (datePicker) datePicker.value = currentDateStr;
 
@@ -436,12 +537,20 @@
                         }
                     }
                 } else {
-                    seedFallbackSample();
+                    if (!loadLocalRecords()) {
+                        seedFallbackSample();
+                        saveLocalRecords();
+                    }
+                    setSyncStatus('Tersimpan Lokal', true);
                     window.renderAll();
                 }
             } catch (err) {
                 console.error("Cloud init fallback:", err);
-                seedFallbackSample();
+                if (!loadLocalRecords()) {
+                    seedFallbackSample();
+                    saveLocalRecords();
+                }
+                setSyncStatus('Tersimpan Lokal', true);
                 window.renderAll();
             }
         }
@@ -457,6 +566,7 @@
                     updated[docSnap.id] = docSnap.data();
                 });
                 records = updated;
+                saveLocalRecords();
                 setSyncStatus('Tersimpan di Awan', true);
                 window.renderAll();
             }, (error) => {
@@ -467,6 +577,7 @@
 
         async function persistDayRecord(dateKey, changeMessage = null) {
             const data = getDayRecord(dateKey);
+            saveLocalRecords();
             setSyncStatus('Menyimpan...', false);
 
             if (changeMessage) {
@@ -481,7 +592,7 @@
                 } catch (err) {
                     console.error("Gagal menyimpan ke cloud:", err);
                     setSyncStatus('Gagal Sinkron', false);
-                    showToast('Gagal menyinkronkan ke server, periksa koneksi.', '⚠️');
+                    showToast('Gagal menyinkronkan ke server, tersimpan di perangkat.', '⚠️');
                 }
             } else {
                 setSyncStatus('Tersimpan Lokal', true);
@@ -531,10 +642,10 @@
                     if (inputEl) inputEl.value = currentDayRec.alkahfAyat || '';
                     if (btnEl) {
                         if (currentDayRec.sunnah.alkahf) {
-                            btnEl.className = 'px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
+                            btnEl.className = 'px-4 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
                             btnEl.textContent = 'Al-Kahf Selesai ✓';
                         } else {
-                            btnEl.className = 'px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
+                            btnEl.className = 'px-4 py-2.5 sm:py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
                             btnEl.textContent = 'Sudah Al-Kahf ✓';
                         }
                     }
@@ -543,7 +654,7 @@
                 }
             }
 
-            const keys = Object.keys(records);
+            const keys = Object.keys(records).sort();
             document.getElementById('stat-total-days').textContent = `${keys.length} Hari`;
 
             let totalPrayersDone = 0;
@@ -581,15 +692,15 @@
                             Object.values(rec.prayers).forEach(p => { if (p.done) prayersCount++; });
                         }
                         return `
-                            <div class="p-3.5 rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border flex items-center justify-between gap-2.5">
-                                <div class="flex items-center gap-3">
-                                    <span class="text-2xl">${moodObj.emoji}</span>
-                                    <div>
-                                        <div class="font-bold text-xs">${dateKey} ${rec.uzur ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-semibold">Uzur</span>' : ''}</div>
-                                        <div class="text-[11px] text-ballet-muted dark:text-velvet-muted">Sholat: ${prayersCount}/5 | Tilawah: ${rec.tilawahSurah ? `${rec.tilawahSurah} (${rec.tilawahAyatStart || 1}-${rec.tilawahAyatEnd || 'end'})` : 'Belum'}</div>
+                            <div class="p-3.5 rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface/90 border border-ballet-border dark:border-velvet-border flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="text-2xl shrink-0">${moodObj.emoji}</span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-xs sm:text-sm text-ballet-text dark:text-velvet-text flex flex-wrap items-center gap-1.5">${dateKey} ${rec.uzur ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 dark:bg-pink-500/25 dark:text-pink-200 font-semibold">Uzur</span>' : ''}</div>
+                                        <div class="text-[11px] sm:text-xs text-ballet-muted dark:text-velvet-muted truncate">Sholat: ${prayersCount}/5 | Tilawah: ${rec.tilawahSurah ? `${rec.tilawahSurah} (${rec.tilawahAyatStart || 1}-${rec.tilawahAyatEnd || 'end'})` : 'Belum'}</div>
                                     </div>
                                 </div>
-                                <button onclick="jumpToDate('${dateKey}')" class="px-3.5 py-1.5 rounded-xl bg-ballet-primary/10 text-ballet-primary dark:text-velvet-primary text-xs font-semibold hover:bg-ballet-primary/20 transition-colors">Buka</button>
+                                <button onclick="jumpToDate('${dateKey}')" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-xl bg-ballet-primary/15 dark:bg-velvet-primary/20 text-ballet-primary dark:text-velvet-text border border-ballet-primary/20 dark:border-velvet-primary/30 text-xs font-semibold hover:bg-ballet-primary/25 dark:hover:bg-velvet-primary/30 transition-colors">Buka</button>
                             </div>
                         `;
                     }).join('');
@@ -611,9 +722,9 @@
             const uzurBtn = document.getElementById('uzur-toggle-btn');
             if (uzurBtn) {
                 if (rec.uzur) {
-                    uzurBtn.className = "px-4 py-2 text-xs font-semibold rounded-2xl bg-pink-600 text-white transition-all flex items-center gap-2 shadow-xs";
+                    uzurBtn.className = "w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 text-xs font-semibold rounded-2xl bg-pink-600 text-white transition-all flex items-center gap-2 shadow-sm";
                 } else {
-                    uzurBtn.className = "px-4 py-2 text-xs font-semibold rounded-2xl border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary transition-all flex items-center gap-2";
+                    uzurBtn.className = "w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 text-xs font-semibold rounded-2xl bg-ballet-bg/70 dark:bg-velvet-surface border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-text transition-all flex items-center gap-2 hover:bg-ballet-primary/10 dark:hover:bg-velvet-border/70";
                 }
             }
 
@@ -626,10 +737,10 @@
                     if (inputEl) inputEl.value = rec.alkahfAyat || '';
                     if (checkBtn) {
                         if (rec.sunnah.alkahf) {
-                            checkBtn.className = 'px-5 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
+                            checkBtn.className = 'px-5 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
                             checkBtn.textContent = 'Al-Kahf Selesai ✓';
                         } else {
-                            checkBtn.className = 'px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
+                            checkBtn.className = 'px-5 py-2.5 sm:py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
                             checkBtn.textContent = 'Centang Al-Kahf';
                         }
                     }
@@ -642,10 +753,10 @@
             if (prayersContainer) {
                 if (rec.uzur) {
                     prayersContainer.innerHTML = `
-                        <div class="p-5 rounded-2xl bg-pink-50 dark:bg-pink-950/20 border border-pink-200 dark:border-pink-800 text-center space-y-1.5">
+                        <div class="p-5 rounded-2xl bg-pink-50/90 dark:bg-pink-950/60 border border-pink-200 dark:border-pink-500/40 text-center space-y-1.5">
                             <span class="text-3xl">🌿</span>
-                            <h4 class="font-bold text-xs text-pink-900 dark:text-pink-200">Mode Uzur Syar'i Aktif</h4>
-                            <p class="text-[11px] text-pink-700 dark:text-pink-300">Ceklis sholat 5 waktu dinonaktifkan sementara. Semoga lekas sehat kembali, Bestie!</p>
+                            <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-100">Mode Uzur Syar'i Aktif</h4>
+                            <p class="text-[11px] sm:text-xs text-pink-800 dark:text-pink-200/90">Ceklis sholat 5 waktu dinonaktifkan sementara. Semoga lekas sehat kembali, Bestie!</p>
                         </div>
                     `;
                     const badge = document.getElementById('prayers-status-badge');
@@ -656,26 +767,26 @@
                         const pData = rec.prayers[p.id] || { done: false, jamaah: false, mushola: false };
                         if (pData.done) doneCount++;
                         return `
-                            <div class="p-4 rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all hover:border-ballet-primary/50">
+                            <div class="p-3.5 sm:p-4 rounded-2xl bg-ballet-bg/90 dark:bg-velvet-surface/90 border border-ballet-border dark:border-velvet-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all hover:border-ballet-primary/50 dark:hover:border-velvet-primary/50">
                                 <div class="flex items-center gap-3">
                                     <span class="text-2xl">${p.icon}</span>
                                     <div>
-                                        <span class="font-bold text-xs sm:text-sm text-ballet-text dark:text-velvet-text">${p.name}</span>
-                                        <div class="text-[10px] text-ballet-muted dark:text-velvet-muted">Wajib Harian</div>
+                                        <span class="font-bold text-sm text-ballet-text dark:text-velvet-text">${p.name}</span>
+                                        <div class="text-[11px] text-ballet-muted dark:text-velvet-muted">Wajib Harian</div>
                                     </div>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
-                                    <label class="flex items-center gap-2 text-[11px] px-3.5 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/50 transition-colors shadow-2xs">
-                                        <input type="checkbox" ${pData.jamaah ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'jamaah', this.checked)" class="accent-ballet-primary rounded-sm w-3.5 h-3.5">
+                                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                                    <label class="flex items-center gap-2 text-xs sm:text-[11px] px-3 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card text-ballet-text dark:text-velvet-text border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/70 dark:hover:bg-velvet-border/60 transition-colors">
+                                        <input type="checkbox" ${pData.jamaah ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'jamaah', this.checked)" class="accent-ballet-primary dark:accent-velvet-primary rounded-sm w-4 h-4 sm:w-3.5 sm:h-3.5">
                                         <span class="font-medium">Berjamaah</span>
                                     </label>
                                     ${p.hasMushola ? `
-                                        <label class="flex items-center gap-2 text-[11px] px-3.5 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/50 transition-colors shadow-2xs">
-                                            <input type="checkbox" ${pData.mushola ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'mushola', this.checked)" class="accent-ballet-primary rounded-sm w-3.5 h-3.5">
+                                        <label class="flex items-center gap-2 text-xs sm:text-[11px] px-3 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card text-ballet-text dark:text-velvet-text border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/70 dark:hover:bg-velvet-border/60 transition-colors">
+                                            <input type="checkbox" ${pData.mushola ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'mushola', this.checked)" class="accent-ballet-primary dark:accent-velvet-primary rounded-sm w-4 h-4 sm:w-3.5 sm:h-3.5">
                                             <span class="font-medium">Ke Mushola</span>
                                         </label>
                                     ` : ''}
-                                    <button onclick="togglePrayerDone('${p.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs ${pData.done ? 'bg-green-600 text-white shadow-sm' : 'bg-pink-100/80 hover:bg-pink-200 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300'}">
+                                    <button onclick="togglePrayerDone('${p.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${pData.done ? 'bg-emerald-600 text-white shadow-sm' : 'bg-pink-100 hover:bg-pink-200 text-pink-800 dark:bg-pink-500/25 dark:hover:bg-pink-500/35 dark:text-pink-100 border border-pink-200/70 dark:border-pink-400/30'}">
                                         <span>${pData.done ? '✓' : '○'}</span>
                                         <span>${pData.done ? 'Selesai' : 'Ceklis'}</span>
                                     </button>
@@ -696,9 +807,9 @@
             const moodsContainer = document.getElementById('moods-container');
             if (moodsContainer) {
                 moodsContainer.innerHTML = MOODS_CONFIG.map(m => `
-                    <button onclick="selectMood('${m.id}')" class="p-3.5 rounded-2xl border transition-all flex flex-col items-center justify-center gap-1.5 ${rec.mood === m.id ? 'bg-ballet-primary/20 border-ballet-primary text-ballet-primary dark:text-velvet-primary font-bold shadow-xs' : 'bg-ballet-bg dark:bg-velvet-bg border-ballet-border dark:border-velvet-border text-ballet-muted hover:border-ballet-primary'}">
+                    <button onclick="selectMood('${m.id}')" class="p-3.5 rounded-2xl border transition-all flex flex-col items-center justify-center gap-1.5 ${rec.mood === m.id ? 'bg-ballet-primary/20 dark:bg-velvet-primary/25 border-ballet-primary dark:border-velvet-primary text-ballet-primary dark:text-velvet-text font-bold shadow-sm' : 'bg-ballet-bg/90 dark:bg-velvet-surface/90 border-ballet-border dark:border-velvet-border text-ballet-muted dark:text-velvet-muted hover:border-ballet-primary dark:hover:border-velvet-primary hover:text-ballet-text dark:hover:text-velvet-text'}">
                         <span class="text-2xl">${m.emoji}</span>
-                        <span class="text-[11px]">${m.label}</span>
+                        <span class="text-xs sm:text-[11px]">${m.label}</span>
                     </button>
                 `).join('');
             }
@@ -716,31 +827,27 @@
             const tabDash = document.getElementById('tab-dashboard');
             const tabDaily = document.getElementById('tab-daily');
 
+            const activeCls = "flex-1 sm:flex-initial px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-text bg-ballet-card dark:bg-velvet-surface shadow-sm";
+            const inactiveCls = "flex-1 sm:flex-initial px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary dark:hover:text-velvet-primary";
+
             if (tab === 'dashboard') {
                 if (dashView) dashView.classList.remove('hidden');
                 if (dailyView) dailyView.classList.add('hidden');
-                if (tabDash) tabDash.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs";
-                if (tabDaily) tabDaily.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary";
+                if (tabDash) tabDash.className = activeCls;
+                if (tabDaily) tabDaily.className = inactiveCls;
                 renderDashboard();
             } else {
                 if (dashView) dashView.classList.add('hidden');
                 if (dailyView) dailyView.classList.remove('hidden');
-                if (tabDaily) tabDaily.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs";
-                if (tabDash) tabDash.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary";
+                if (tabDaily) tabDaily.className = activeCls;
+                if (tabDash) tabDash.className = inactiveCls;
                 renderDaily();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.toggleTheme = function () {
-            isDarkMode = !isDarkMode;
-            document.documentElement.classList.toggle('dark', isDarkMode);
-            const themeIcon = document.getElementById('theme-icon');
-            if (themeIcon) {
-                themeIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-            }
-            showToast(isDarkMode ? 'Velvet Rose (Night Mode) aktif 🌙' : 'Ballet Pink & Bows aktif 🌸', '🎀');
+            applyTheme(!isDarkMode, true);
         };
 
         window.changeDate = function (delta) {
@@ -931,6 +1038,12 @@
             const password = passEl ? passEl.value : '';
             const name = nameEl ? nameEl.value : '';
 
+            if (!auth) {
+                showToast('Mode cloud belum dikonfigurasi. Data tetap tersimpan lokal di perangkatmu 🌸', '🎀');
+                closeAuthModal();
+                return;
+            }
+
             try {
                 if (isRegisterMode) {
                     const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -953,7 +1066,7 @@
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = 'bg-ballet-card dark:bg-velvet-card text-ballet-text dark:text-velvet-text px-4 py-3 rounded-2xl border border-ballet-border dark:border-velvet-border shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-bounce transition-all';
+            toast.className = 'bg-ballet-card/95 dark:bg-velvet-surface/95 backdrop-blur-md text-ballet-text dark:text-velvet-text px-4 py-3 rounded-2xl border border-ballet-border dark:border-velvet-border shadow-xl flex items-center gap-2.5 text-xs font-semibold transition-all';
             toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => {

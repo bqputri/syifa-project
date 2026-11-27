@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Angket & Mutaba'ah Harian Coquette</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ballet: {
+                            bg: '#FFF5F8',
+                            card: '#FFFFFF',
+                            primary: '#D47395',
+                            secondary: '#FFC0CB',
+                            accent: '#FF69B4',
+                            text: '#4A3B4C',
+                            muted: '#947D97',
+                            border: '#FFE4E9'
+                        },
+                        velvet: {
+                            bg: '#171016',
+                            card: '#241922',
+                            primary: '#E06D8C',
+                            secondary: '#C75B7A',
+                            accent: '#F38BA8',
+                            text: '#F8EBF1',
+                            muted: '#B89CA8',
+                            border: '#452D3F'
+                        }
+                    },
+                    fontFamily: {
+                        cute: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .coquette-border {
+            border: 2px dashed rgba(212, 115, 149, 0.4);
+        }
+        .dark .coquette-border {
+            border: 2px dashed rgba(224, 109, 140, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFC0CB;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #452D3F;
+        }
+        .coquette-shadow {
+            box-shadow: 0 10px 30px -5px rgba(212, 115, 149, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-ballet-bg dark:bg-velvet-bg text-ballet-text dark:text-velvet-text min-h-full flex flex-col transition-colors duration-300">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-ballet-card/90 dark:bg-velvet-card/90 backdrop-blur-md border-b border-ballet-border dark:border-velvet-border px-4 py-3 shadow-xs">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('dashboard')">
+                <span class="text-xl group-hover:scale-110 transition-transform">🎀</span>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base tracking-tight text-ballet-primary dark:text-velvet-primary">Buku Angket Harian</h1>
+                    <p class="text-[10px] text-ballet-muted dark:text-velvet-muted">Edisi Coquette Cantik ✨</p>
+                </div>
+            </div>
+
+            <!-- Minimal Clean Tabs -->
+            <div class="flex items-center bg-ballet-bg dark:bg-velvet-bg p-1 rounded-full border border-ballet-border dark:border-velvet-border">
+                <button id="tab-dashboard" onclick="switchTab('dashboard')" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs">
+                    Dashboard
+                </button>
+                <button id="tab-daily" onclick="switchTab('daily')" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary">
+                    Mutaba'ah
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleTheme()" class="p-2.5 rounded-full bg-ballet-secondary/10 hover:bg-ballet-secondary/30 dark:hover:bg-velvet-secondary/30 transition-colors" title="Ganti Tema">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4 text-ballet-primary dark:text-velvet-primary"></i>
+                </button>
+                <button onclick="openAuthOrProfile()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ballet-primary/10 dark:bg-velvet-primary/10 hover:bg-ballet-primary/20 text-ballet-primary dark:text-velvet-primary text-xs font-semibold transition-colors">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    <span id="account-label" class="hidden sm:inline">Masuk Akun</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 pb-24 space-y-6">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="space-y-6">
+            <div class="bg-gradient-to-br from-white to-pink-50/60 dark:from-velvet-card dark:to-pink-950/20 p-6 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-8xl opacity-10 select-none pointer-events-none">🎀</div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/80 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 text-[11px] font-bold mb-3">
+                    <span>✨ Catatan Ibadah & Hati Bestie</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">
+                    Halo, <span id="dash-user-name" class="text-ballet-primary dark:text-velvet-primary">Sahabat Cantik</span>! 🎀
+                </h2>
+                <p class="text-xs sm:text-sm text-ballet-muted dark:text-velvet-muted mb-5 max-w-xl">
+                    Senang rasanya melihatmu kembali. Yuk lanjut bikin hari ini makin berkah dengan mutaba'ah harian dan senyum manis! 🌸
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="switchTab('daily')" class="px-5 py-2.5 rounded-2xl bg-ballet-primary hover:bg-ballet-primary/90 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        Isi Catatan Hari Ini
+                    </button>
+                    <button onclick="openAuthOrProfile()" class="px-4 py-2.5 rounded-2xl border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary text-xs font-semibold hover:bg-ballet-primary/5 transition-all flex items-center gap-2">
+                        <i data-lucide="cloud" class="w-4 h-4"></i>
+                        <span id="dash-login-cta-text">Login / Daftar Akun</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Al-Kahf Banner -->
+            <div id="dash-alkahf-banner" class="hidden bg-gradient-to-r from-pink-100/90 to-rose-100/90 dark:from-pink-950/40 dark:to-rose-950/40 p-4 sm:p-5 rounded-3xl border border-pink-300/80 dark:border-pink-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 coquette-shadow">
+                <div class="flex items-start gap-3.5">
+                    <span class="text-3xl">✨</span>
+                    <div>
+                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-200">Jum'at Berkah! Jangan Lupa Al-Kahf 🎀</h4>
+                        <p class="text-[11px] sm:text-xs text-pink-700 dark:text-pink-300">Yuk sempurnakan hari Jum'at dengan membaca Surah Al-Kahf & perbanyak shalawat.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <input type="number" id="dash-alkahf-ayat" min="1" max="110" placeholder="Ayat (1-110)" class="w-32 px-3 py-2 text-xs rounded-2xl bg-white dark:bg-velvet-card border border-pink-300 dark:border-pink-700 focus:outline-none" onchange="updateDashAlkahfAyat(this.value)">
+                    <button id="dash-alkahf-btn" onclick="toggleDashAlkahf()" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap">
+                        Sudah Al-Kahf ✓
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Total Hari Istiqomah</div>
+                    <div id="stat-total-days" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 Hari</div>
+                </div>
+                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Sholat Tepat Waktu</div>
+                    <div id="stat-total-prayers" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0 / 0</div>
+                </div>
+                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Berjamaah & Mushola</div>
+                    <div id="stat-total-jamaah" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0</div>
+                </div>
+                <div class="bg-ballet-card dark:bg-velvet-card p-4 sm:p-5 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow">
+                    <div class="text-ballet-muted dark:text-velvet-muted text-[10px] uppercase font-bold tracking-wider mb-1">Rata-rata Skor Harian</div>
+                    <div id="stat-avg-score" class="text-2xl font-extrabold text-ballet-primary dark:text-velvet-primary">0.0</div>
+                </div>
+            </div>
+
+            <!-- Recent History -->
+            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                        <span>📖</span> Riwayat Mutaba'ah Terbaru
+                    </h3>
+                    <span id="sync-text" class="text-[11px] px-3 py-1 rounded-full bg-pink-100/80 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300 font-semibold">Tersimpan</span>
+                </div>
+                <div id="recent-history-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: MUTABA'AH -->
+        <section id="view-daily" class="hidden space-y-6">
+            <div class="bg-ballet-card dark:bg-velvet-card p-4 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-start">
+                    <button onclick="changeDate(-1)" class="p-2.5 rounded-2xl bg-ballet-secondary/20 hover:bg-ballet-secondary/40 text-ballet-primary dark:text-velvet-primary transition-colors">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <input type="date" id="daily-date-picker" onchange="onDatePicked(this.value)" class="px-3.5 py-2 text-xs font-bold rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary focus:outline-none">
+                    <button onclick="changeDate(1)" class="p-2.5 rounded-2xl bg-ballet-secondary/20 hover:bg-ballet-secondary/40 text-ballet-primary dark:text-velvet-primary transition-colors">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button id="uzur-toggle-btn" onclick="toggleUzurMode()" class="px-4 py-2 text-xs font-semibold rounded-2xl border border-ballet-border dark:border-velvet-border transition-all flex items-center gap-2">
+                        <span>🌿</span> Mode Uzur Syar'i
+                    </button>
+                </div>
+            </div>
+
+            <div id="daily-alkahf-banner" class="hidden bg-pink-50/80 dark:bg-pink-950/30 p-5 rounded-3xl border border-pink-200 dark:border-pink-800 space-y-3 coquette-shadow">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">✨</span>
+                        <h4 class="font-bold text-xs sm:text-sm text-pink-900 dark:text-pink-200">Surah Al-Kahf (Jum'at Berkah)</h4>
+                    </div>
+                    <button onclick="setAlkahfFull()" class="text-[11px] font-bold text-pink-600 dark:text-pink-400 hover:underline">Selesai 110 Ayat ✓</button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <input type="number" id="daily-alkahf-ayat" min="1" max="110" placeholder="Sampai Ayat Berapa (Cth: 110)" class="w-full px-3.5 py-2 text-xs rounded-2xl bg-white dark:bg-velvet-card border border-pink-300 dark:border-pink-700 focus:outline-none" onchange="updateDailyAlkahfAyat(this.value)">
+                    <button id="daily-alkahf-checkbox" onclick="toggleDailyAlkahfCheck()" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm">
+                        Centang Al-Kahf
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prayers -->
+            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base flex items-center justify-between">
+                    <span class="flex items-center gap-2">🕌 Ceklis Sholat 5 Waktu</span>
+                    <span id="prayers-status-badge" class="text-[11px] px-3 py-1 rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300 font-semibold">0 / 5 Selesai</span>
+                </h3>
+                <div id="prayers-list-container" class="space-y-3"></div>
+            </div>
+
+            <!-- Tilawah -->
+            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <span>📖 Surah & Ayat Tilawah Harian</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Nama Surah</label>
+                        <input type="text" id="tilawah-surah" placeholder="Cth: Al-Mulk" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Dari Ayat</label>
+                        <input type="number" id="tilawah-start" placeholder="Cth: 1" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Sampai Ayat Berapa</label>
+                        <input type="number" id="tilawah-end" placeholder="Cth: 30" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Catatan Murojaah</label>
+                    <input type="text" id="murojaah-note" placeholder="Cth: Lancar di Juz 30" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none" oninput="saveTilawahField()">
+                </div>
+            </div>
+
+            <!-- Moods -->
+            <div class="bg-ballet-card dark:bg-velvet-card p-5 sm:p-6 rounded-3xl border border-ballet-border dark:border-velvet-border coquette-shadow space-y-4">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <span>🌸 Pilih Mood & Skor Hari Ini</span>
+                </h3>
+                <div id="moods-container" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+                <div class="pt-2">
+                    <div class="flex justify-between text-xs font-semibold mb-2">
+                        <span class="text-ballet-muted dark:text-velvet-muted">Skor Hari Kamu (1 - 10)</span>
+                        <span id="score-display" class="text-ballet-primary dark:text-velvet-primary font-bold">8 / 10</span>
+                    </div>
+                    <input type="range" id="score-slider" min="1" max="10" value="8" class="w-full accent-ballet-primary cursor-pointer py-1" oninput="updateScore(this.value)">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-ballet-muted dark:text-velvet-muted mb-1.5">Ruang Curhat & Catatan Harian</label>
+                    <textarea id="journal-text" rows="3" placeholder="Tulis cerita singkat, rasa syukur, atau evaluasi hari ini..." class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border focus:outline-none resize-none" oninput="saveJournalText()"></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-ballet-card dark:bg-velvet-card max-w-md w-full p-6 sm:p-7 rounded-3xl border border-ballet-border dark:border-velvet-border shadow-2xl space-y-4 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-ballet-muted hover:text-ballet-primary p-2">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center space-y-1.5">
+                <span class="text-3xl">🎀</span>
+                <h3 id="auth-modal-title" class="text-lg font-bold">Masuk ke Akun Kamu</h3>
+                <p id="auth-modal-subtitle" class="text-xs text-ballet-muted dark:text-velvet-muted">Simpan catatan mutaba'ah secara otomatis dan buka dari HP maupun laptop kapan saja.</p>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5 pt-2">
+                <div id="name-field-group" class="hidden">
+                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Nama Panggilan</label>
+                    <input type="text" id="auth-name" placeholder="Cth: Salma Cantik" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Email</label>
+                    <input type="email" id="auth-email" required placeholder="bestie@domain.com" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-ballet-muted mb-1">Kata Sandi</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border focus:outline-none">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-2xl bg-ballet-primary hover:bg-ballet-primary/90 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all">
+                    Masuk & Sinkronkan Data
+                </button>
+            </form>
+            <div class="text-center pt-3 border-t border-ballet-border dark:border-velvet-border">
+                <span id="auth-switch-text" class="text-xs text-ballet-muted">Belum punya akun?</span>
+                <button type="button" id="auth-switch-btn" onclick="toggleAuthMode()" class="text-xs font-bold text-ballet-primary dark:text-velvet-primary hover:underline ml-1">Daftar Akun Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Script App -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updateProfile,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        function formatDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        let currentDateStr = formatDateKey(new Date());
+        let activeTab = 'dashboard';
+        let records = {};
+        let isDarkMode = false;
+        let isRegisterMode = false;
+        let textSaveTimer = null;
+
+        let app = null, auth = null, db = null;
+        let unsubscribeRecords = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'buku-angket-coquette-default';
+
+        const PRAYERS_CONFIG = [
+            { id: 'subuh', name: 'Subuh', icon: '🌅', hasMushola: true },
+            { id: 'dzuhur', name: 'Dzuhur', icon: '☀️', hasMushola: false },
+            { id: 'ashar', name: 'Ashar', icon: '🌤️', hasMushola: false },
+            { id: 'maghrib', name: 'Maghrib', icon: '🌇', hasMushola: true },
+            { id: 'isya', name: 'Isya', icon: '🌙', hasMushola: true }
+        ];
+
+        const MOODS_CONFIG = [
+            { id: 'happy', emoji: '🌸', label: 'Berbinar' },
+            { id: 'grateful', emoji: '✨', label: 'Bersyukur' },
+            { id: 'calm', emoji: '🌷', label: 'Tenang' },
+            { id: 'tired', emoji: '🍵', label: 'Lelah' },
+            { id: 'reflection', emoji: '🎀', label: 'Muhasabah' }
+        ];
+
+        function getDayRecord(dateKey) {
+            if (!records[dateKey]) {
+                records[dateKey] = {
+                    uzur: false,
+                    prayers: {
+                        subuh: { done: false, jamaah: false, mushola: false },
+                        dzuhur: { done: false, jamaah: false, mushola: false },
+                        ashar: { done: false, jamaah: false, mushola: false },
+                        maghrib: { done: false, jamaah: false, mushola: false },
+                        isya: { done: false, jamaah: false, mushola: false }
+                    },
+                    tilawahSurah: '',
+                    tilawahAyatStart: '',
+                    tilawahAyatEnd: '',
+                    murojaahNote: '',
+                    sunnah: { alkahf: false, dzikir: false, dhuha: false },
+                    alkahfAyat: '',
+                    mood: '',
+                    score: 8,
+                    journal: ''
+                };
+            }
+            return records[dateKey];
+        }
+
+        window.renderAll = function () {
+            const dashView = document.getElementById('view-dashboard');
+            const isDashActive = dashView ? !dashView.classList.contains('hidden') : true;
+            if (isDashActive) {
+                renderDashboard();
+            } else {
+                renderDaily();
+            }
+            updateAccountUI();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        };
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const datePicker = document.getElementById('daily-date-picker');
+            if (datePicker) datePicker.value = currentDateStr;
+
+            await initFirebaseAndAuth();
+            window.renderAll();
+        });
+
+        async function initFirebaseAndAuth() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    app = initializeApp(JSON.parse(__firebase_config));
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    onAuthStateChanged(auth, async (user) => {
+                        currentUser = user;
+                        updateAccountUI();
+                        if (user) {
+                            subscribeUserRecords(user.uid);
+                        }
+                    });
+
+                    if (!auth.currentUser) {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    }
+                } else {
+                    seedFallbackSample();
+                    window.renderAll();
+                }
+            } catch (err) {
+                console.error("Cloud init fallback:", err);
+                seedFallbackSample();
+                window.renderAll();
+            }
+        }
+
+        function subscribeUserRecords(uid) {
+            if (!db || !uid) return;
+            if (unsubscribeRecords) unsubscribeRecords();
+
+            const colRef = collection(db, 'artifacts', appId, 'users', uid, 'mutabaah_days');
+            unsubscribeRecords = onSnapshot(colRef, (snapshot) => {
+                const updated = {};
+                snapshot.forEach((docSnap) => {
+                    updated[docSnap.id] = docSnap.data();
+                });
+                records = updated;
+                setSyncStatus('Tersimpan di Awan', true);
+                window.renderAll();
+            }, (error) => {
+                console.error("Firestore listener error:", error);
+                setSyncStatus('Mode Offline', false);
+            });
+        }
+
+        async function persistDayRecord(dateKey, changeMessage = null) {
+            const data = getDayRecord(dateKey);
+            setSyncStatus('Menyimpan...', false);
+
+            if (changeMessage) {
+                showToast(changeMessage, '🎀');
+            }
+
+            if (db && currentUser) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mutabaah_days', dateKey);
+                    await setDoc(docRef, data, { merge: true });
+                    setSyncStatus('Tersimpan di Awan', true);
+                } catch (err) {
+                    console.error("Gagal menyimpan ke cloud:", err);
+                    setSyncStatus('Gagal Sinkron', false);
+                    showToast('Gagal menyinkronkan ke server, periksa koneksi.', '⚠️');
+                }
+            } else {
+                setSyncStatus('Tersimpan Lokal', true);
+            }
+            window.renderAll();
+        }
+
+        function setSyncStatus(label, isSynced) {
+            const syncText = document.getElementById('sync-text');
+            if (syncText) syncText.textContent = label;
+        }
+
+        function seedFallbackSample() {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yKey = formatDateKey(yesterday);
+            records[yKey] = {
+                uzur: false,
+                prayers: {
+                    subuh: { done: true, jamaah: true, mushola: true },
+                    dzuhur: { done: true, jamaah: true, mushola: false },
+                    ashar: { done: true, jamaah: false, mushola: false },
+                    maghrib: { done: true, jamaah: true, mushola: true },
+                    isya: { done: true, jamaah: true, mushola: false }
+                },
+                tilawahSurah: 'Al-Mulk',
+                tilawahAyatStart: '1',
+                tilawahAyatEnd: '30',
+                murojaahNote: 'Juz 30 lancar',
+                sunnah: { alkahf: false, dzikir: true, dhuha: true },
+                alkahfAyat: '',
+                mood: 'grateful',
+                score: 9,
+                journal: 'Alhamdulillah kemarin sholat tepat waktu dan sempat ke mushola pas Maghrib.'
+            };
+        }
+
+        function renderDashboard() {
+            const isFriday = new Date().getDay() === 5;
+            const alkahfBanner = document.getElementById('dash-alkahf-banner');
+            if (alkahfBanner) {
+                if (isFriday) {
+                    alkahfBanner.classList.remove('hidden');
+                    const currentDayRec = getDayRecord(currentDateStr);
+                    const inputEl = document.getElementById('dash-alkahf-ayat');
+                    const btnEl = document.getElementById('dash-alkahf-btn');
+                    if (inputEl) inputEl.value = currentDayRec.alkahfAyat || '';
+                    if (btnEl) {
+                        if (currentDayRec.sunnah.alkahf) {
+                            btnEl.className = 'px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
+                            btnEl.textContent = 'Al-Kahf Selesai ✓';
+                        } else {
+                            btnEl.className = 'px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl shadow-sm transition-all whitespace-nowrap';
+                            btnEl.textContent = 'Sudah Al-Kahf ✓';
+                        }
+                    }
+                } else {
+                    alkahfBanner.classList.add('hidden');
+                }
+            }
+
+            const keys = Object.keys(records);
+            document.getElementById('stat-total-days').textContent = `${keys.length} Hari`;
+
+            let totalPrayersDone = 0;
+            let totalPrayersPossible = keys.length * 5;
+            let totalJamaahMushola = 0;
+            let totalScoreSum = 0;
+
+            keys.forEach(k => {
+                const rec = records[k];
+                if (!rec.uzur) {
+                    Object.values(rec.prayers).forEach(p => {
+                        if (p.done) totalPrayersDone++;
+                        if (p.jamaah) totalJamaahMushola++;
+                        if (p.mushola) totalJamaahMushola++;
+                    });
+                }
+                totalScoreSum += Number(rec.score || 8);
+            });
+
+            document.getElementById('stat-total-prayers').textContent = `${totalPrayersDone} / ${totalPrayersPossible}`;
+            document.getElementById('stat-total-jamaah').textContent = `${totalJamaahMushola}`;
+            const avgScore = keys.length > 0 ? (totalScoreSum / keys.length).toFixed(1) : '0.0';
+            document.getElementById('stat-avg-score').textContent = avgScore;
+
+            const historyList = document.getElementById('recent-history-list');
+            if (historyList) {
+                if (keys.length === 0) {
+                    historyList.innerHTML = `<p class="text-xs text-ballet-muted dark:text-velvet-muted py-2">Belum ada catatan mutaba'ah. Yuk isi catatan hari ini! 🌸</p>`;
+                } else {
+                    historyList.innerHTML = keys.slice(-5).reverse().map(dateKey => {
+                        const rec = records[dateKey];
+                        const moodObj = MOODS_CONFIG.find(m => m.id === rec.mood) || { emoji: '✨' };
+                        let prayersCount = 0;
+                        if (!rec.uzur) {
+                            Object.values(rec.prayers).forEach(p => { if (p.done) prayersCount++; });
+                        }
+                        return `
+                            <div class="p-3.5 rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">${moodObj.emoji}</span>
+                                    <div>
+                                        <div class="font-bold text-xs">${dateKey} ${rec.uzur ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-semibold">Uzur</span>' : ''}</div>
+                                        <div class="text-[11px] text-ballet-muted dark:text-velvet-muted">Sholat: ${prayersCount}/5 | Tilawah: ${rec.tilawahSurah ? `${rec.tilawahSurah} (${rec.tilawahAyatStart || 1}-${rec.tilawahAyatEnd || 'end'})` : 'Belum'}</div>
+                                    </div>
+                                </div>
+                                <button onclick="jumpToDate('${dateKey}')" class="px-3.5 py-1.5 rounded-xl bg-ballet-primary/10 text-ballet-primary dark:text-velvet-primary text-xs font-semibold hover:bg-ballet-primary/20 transition-colors">Buka</button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        window.jumpToDate = function (dateKey) {
+            currentDateStr = dateKey;
+            const datePicker = document.getElementById('daily-date-picker');
+            if (datePicker) datePicker.value = dateKey;
+            window.switchTab('daily');
+        };
+
+        function renderDaily() {
+            const rec = getDayRecord(currentDateStr);
+            const isFriday = new Date(currentDateStr).getDay() === 5;
+
+            const uzurBtn = document.getElementById('uzur-toggle-btn');
+            if (uzurBtn) {
+                if (rec.uzur) {
+                    uzurBtn.className = "px-4 py-2 text-xs font-semibold rounded-2xl bg-pink-600 text-white transition-all flex items-center gap-2 shadow-xs";
+                } else {
+                    uzurBtn.className = "px-4 py-2 text-xs font-semibold rounded-2xl border border-ballet-border dark:border-velvet-border text-ballet-primary dark:text-velvet-primary transition-all flex items-center gap-2";
+                }
+            }
+
+            const dailyAlkahfBanner = document.getElementById('daily-alkahf-banner');
+            if (dailyAlkahfBanner) {
+                if (isFriday) {
+                    dailyAlkahfBanner.classList.remove('hidden');
+                    const inputEl = document.getElementById('daily-alkahf-ayat');
+                    const checkBtn = document.getElementById('daily-alkahf-checkbox');
+                    if (inputEl) inputEl.value = rec.alkahfAyat || '';
+                    if (checkBtn) {
+                        if (rec.sunnah.alkahf) {
+                            checkBtn.className = 'px-5 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
+                            checkBtn.textContent = 'Al-Kahf Selesai ✓';
+                        } else {
+                            checkBtn.className = 'px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-2xl whitespace-nowrap transition-all shadow-sm';
+                            checkBtn.textContent = 'Centang Al-Kahf';
+                        }
+                    }
+                } else {
+                    dailyAlkahfBanner.classList.add('hidden');
+                }
+            }
+
+            const prayersContainer = document.getElementById('prayers-list-container');
+            if (prayersContainer) {
+                if (rec.uzur) {
+                    prayersContainer.innerHTML = `
+                        <div class="p-5 rounded-2xl bg-pink-50 dark:bg-pink-950/20 border border-pink-200 dark:border-pink-800 text-center space-y-1.5">
+                            <span class="text-3xl">🌿</span>
+                            <h4 class="font-bold text-xs text-pink-900 dark:text-pink-200">Mode Uzur Syar'i Aktif</h4>
+                            <p class="text-[11px] text-pink-700 dark:text-pink-300">Ceklis sholat 5 waktu dinonaktifkan sementara. Semoga lekas sehat kembali, Bestie!</p>
+                        </div>
+                    `;
+                    const badge = document.getElementById('prayers-status-badge');
+                    if (badge) badge.textContent = "Uzur Aktif";
+                } else {
+                    let doneCount = 0;
+                    prayersContainer.innerHTML = PRAYERS_CONFIG.map(p => {
+                        const pData = rec.prayers[p.id] || { done: false, jamaah: false, mushola: false };
+                        if (pData.done) doneCount++;
+                        return `
+                            <div class="p-4 rounded-2xl bg-ballet-bg dark:bg-velvet-bg border border-ballet-border dark:border-velvet-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all hover:border-ballet-primary/50">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">${p.icon}</span>
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm text-ballet-text dark:text-velvet-text">${p.name}</span>
+                                        <div class="text-[10px] text-ballet-muted dark:text-velvet-muted">Wajib Harian</div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+                                    <label class="flex items-center gap-2 text-[11px] px-3.5 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/50 transition-colors shadow-2xs">
+                                        <input type="checkbox" ${pData.jamaah ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'jamaah', this.checked)" class="accent-ballet-primary rounded-sm w-3.5 h-3.5">
+                                        <span class="font-medium">Berjamaah</span>
+                                    </label>
+                                    ${p.hasMushola ? `
+                                        <label class="flex items-center gap-2 text-[11px] px-3.5 py-2 rounded-xl bg-ballet-card dark:bg-velvet-card border border-ballet-border dark:border-velvet-border cursor-pointer hover:bg-pink-50/50 transition-colors shadow-2xs">
+                                            <input type="checkbox" ${pData.mushola ? 'checked' : ''} onchange="togglePrayerSub('${p.id}', 'mushola', this.checked)" class="accent-ballet-primary rounded-sm w-3.5 h-3.5">
+                                            <span class="font-medium">Ke Mushola</span>
+                                        </label>
+                                    ` : ''}
+                                    <button onclick="togglePrayerDone('${p.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs ${pData.done ? 'bg-green-600 text-white shadow-sm' : 'bg-pink-100/80 hover:bg-pink-200 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300'}">
+                                        <span>${pData.done ? '✓' : '○'}</span>
+                                        <span>${pData.done ? 'Selesai' : 'Ceklis'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    const badge = document.getElementById('prayers-status-badge');
+                    if (badge) badge.textContent = `${doneCount} / 5 Selesai`;
+                }
+            }
+
+            document.getElementById('tilawah-surah').value = rec.tilawahSurah || '';
+            document.getElementById('tilawah-start').value = rec.tilawahAyatStart || '';
+            document.getElementById('tilawah-end').value = rec.tilawahAyatEnd || '';
+            document.getElementById('murojaah-note').value = rec.murojaahNote || '';
+
+            const moodsContainer = document.getElementById('moods-container');
+            if (moodsContainer) {
+                moodsContainer.innerHTML = MOODS_CONFIG.map(m => `
+                    <button onclick="selectMood('${m.id}')" class="p-3.5 rounded-2xl border transition-all flex flex-col items-center justify-center gap-1.5 ${rec.mood === m.id ? 'bg-ballet-primary/20 border-ballet-primary text-ballet-primary dark:text-velvet-primary font-bold shadow-xs' : 'bg-ballet-bg dark:bg-velvet-bg border-ballet-border dark:border-velvet-border text-ballet-muted hover:border-ballet-primary'}">
+                        <span class="text-2xl">${m.emoji}</span>
+                        <span class="text-[11px]">${m.label}</span>
+                    </button>
+                `).join('');
+            }
+
+            const scoreVal = rec.score || 8;
+            document.getElementById('score-slider').value = scoreVal;
+            document.getElementById('score-display').textContent = `${scoreVal} / 10`;
+            document.getElementById('journal-text').value = rec.journal || '';
+        }
+
+        window.switchTab = function (tab) {
+            activeTab = tab;
+            const dashView = document.getElementById('view-dashboard');
+            const dailyView = document.getElementById('view-daily');
+            const tabDash = document.getElementById('tab-dashboard');
+            const tabDaily = document.getElementById('tab-daily');
+
+            if (tab === 'dashboard') {
+                if (dashView) dashView.classList.remove('hidden');
+                if (dailyView) dailyView.classList.add('hidden');
+                if (tabDash) tabDash.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs";
+                if (tabDaily) tabDaily.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary";
+                renderDashboard();
+            } else {
+                if (dashView) dashView.classList.add('hidden');
+                if (dailyView) dailyView.classList.remove('hidden');
+                if (tabDaily) tabDaily.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-primary dark:text-velvet-primary bg-ballet-card dark:bg-velvet-card shadow-xs";
+                if (tabDash) tabDash.className = "px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-full transition-all text-ballet-muted dark:text-velvet-muted hover:text-ballet-primary";
+                renderDaily();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.toggleTheme = function () {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            const themeIcon = document.getElementById('theme-icon');
+            if (themeIcon) {
+                themeIcon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+            showToast(isDarkMode ? 'Velvet Rose (Night Mode) aktif 🌙' : 'Ballet Pink & Bows aktif 🌸', '🎀');
+        };
+
+        window.changeDate = function (delta) {
+            const d = new Date(currentDateStr);
+            d.setDate(d.getDate() + delta);
+            currentDateStr = formatDateKey(d);
+            const datePicker = document.getElementById('daily-date-picker');
+            if (datePicker) datePicker.value = currentDateStr;
+            renderDaily();
+        };
+
+        window.onDatePicked = function (val) {
+            if (val) {
+                currentDateStr = val;
+                renderDaily();
+            }
+        };
+
+        window.toggleUzurMode = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.uzur = !rec.uzur;
+            persistDayRecord(currentDateStr, rec.uzur ? 'Mode Uzur Syar\'i diaktifkan 🌿' : 'Mode Uzur Syar\'i dinonaktifkan ✨');
+        };
+
+        window.togglePrayerDone = function (prayerId) {
+            const rec = getDayRecord(currentDateStr);
+            const p = rec.prayers[prayerId];
+            p.done = !p.done;
+            persistDayRecord(currentDateStr, `Sholat ${prayerId} diperbarui 🌸`);
+        };
+
+        window.togglePrayerSub = function (prayerId, subField, val) {
+            const rec = getDayRecord(currentDateStr);
+            const p = rec.prayers[prayerId];
+            p[subField] = val;
+            if (subField === 'jamaah' && val) p.done = true;
+            if (subField === 'mushola' && val) { p.jamaah = true; p.done = true; }
+            persistDayRecord(currentDateStr, `Status ${prayerId} diperbarui ✨`);
+        };
+
+        window.saveTilawahField = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.tilawahSurah = document.getElementById('tilawah-surah').value;
+            rec.tilawahAyatStart = document.getElementById('tilawah-start').value;
+            rec.tilawahAyatEnd = document.getElementById('tilawah-end').value;
+            rec.murojaahNote = document.getElementById('murojaah-note').value;
+
+            clearTimeout(textSaveTimer);
+            textSaveTimer = setTimeout(() => {
+                persistDayRecord(currentDateStr, 'Tilawah tersimpan otomatis 📖');
+            }, 800);
+        };
+
+        window.selectMood = function (moodId) {
+            const rec = getDayRecord(currentDateStr);
+            rec.mood = moodId;
+            persistDayRecord(currentDateStr, 'Mood harian diperbarui 🌸');
+        };
+
+        window.updateScore = function (val) {
+            const rec = getDayRecord(currentDateStr);
+            rec.score = val;
+            document.getElementById('score-display').textContent = `${val} / 10`;
+            clearTimeout(textSaveTimer);
+            textSaveTimer = setTimeout(() => {
+                persistDayRecord(currentDateStr, 'Skor harian tersimpan ✨');
+            }, 600);
+        };
+
+        window.saveJournalText = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.journal = document.getElementById('journal-text').value;
+            clearTimeout(textSaveTimer);
+            textSaveTimer = setTimeout(() => {
+                persistDayRecord(currentDateStr, 'Catatan tersimpan otomatis 🎀');
+            }, 800);
+        };
+
+        window.updateDailyAlkahfAyat = function (val) {
+            const rec = getDayRecord(currentDateStr);
+            rec.alkahfAyat = val;
+            persistDayRecord(currentDateStr, 'Progres Al-Kahf tersimpan ✨');
+        };
+
+        window.toggleDailyAlkahfCheck = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.sunnah.alkahf = !rec.sunnah.alkahf;
+            if (rec.sunnah.alkahf && !rec.alkahfAyat) rec.alkahfAyat = '110';
+            persistDayRecord(currentDateStr, rec.sunnah.alkahf ? 'Al-Kahf selesai dibaca! ✨' : 'Al-Kahf dibatalkan');
+        };
+
+        window.setAlkahfFull = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.sunnah.alkahf = true;
+            rec.alkahfAyat = '110';
+            persistDayRecord(currentDateStr, 'Al-Kahf tuntas 110 ayat! 🌸');
+        };
+
+        window.updateDashAlkahfAyat = function (val) {
+            const rec = getDayRecord(currentDateStr);
+            rec.alkahfAyat = val;
+            persistDayRecord(currentDateStr, 'Progres Al-Kahf tersimpan ✨');
+        };
+
+        window.toggleDashAlkahf = function () {
+            const rec = getDayRecord(currentDateStr);
+            rec.sunnah.alkahf = !rec.sunnah.alkahf;
+            if (rec.sunnah.alkahf && !rec.alkahfAyat) rec.alkahfAyat = '110';
+            persistDayRecord(currentDateStr, rec.sunnah.alkahf ? 'Al-Kahf selesai dibaca! ✨' : 'Al-Kahf dibatalkan');
+        };
+
+        window.updateAccountUI = function () {
+            const labelEl = document.getElementById('account-label');
+            const dashNameEl = document.getElementById('dash-user-name');
+            const dashCtaText = document.getElementById('dash-login-cta-text');
+
+            if (currentUser && !currentUser.isAnonymous && currentUser.email) {
+                const emailStr = currentUser.email || '';
+                const emailName = emailStr.includes('@') ? emailStr.split('@')[0] : emailStr;
+                const displayName = currentUser.displayName || emailName || 'Sahabat Cantik';
+                if (labelEl) labelEl.textContent = displayName;
+                if (dashNameEl) dashNameEl.textContent = displayName;
+                if (dashCtaText) dashCtaText.textContent = 'Kelola Akun / Log Out';
+            } else {
+                if (labelEl) labelEl.textContent = 'Masuk Akun';
+                if (dashNameEl) dashNameEl.textContent = 'Sahabat Cantik';
+                if (dashCtaText) dashCtaText.textContent = 'Login / Daftar Akun';
+            }
+        };
+
+        window.openAuthOrProfile = function () {
+            if (currentUser && !currentUser.isAnonymous && currentUser.email) {
+                if (confirm(`Kamu sedang masuk sebagai ${currentUser.email}.\nIngin Keluar (Log Out)?`)) {
+                    signOut(auth).then(() => {
+                        signInAnonymously(auth);
+                        showToast('Berhasil Keluar Akun', '👋');
+                    });
+                }
+            } else {
+                const modal = document.getElementById('auth-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+        };
+
+        window.closeAuthModal = function () {
+            const modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.toggleAuthMode = function () {
+            isRegisterMode = !isRegisterMode;
+            const nameGroup = document.getElementById('name-field-group');
+            const modalTitle = document.getElementById('auth-modal-title');
+            const modalSub = document.getElementById('auth-modal-subtitle');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const switchText = document.getElementById('auth-switch-text');
+            const switchBtn = document.getElementById('auth-switch-btn');
+
+            if (isRegisterMode) {
+                if (nameGroup) nameGroup.classList.remove('hidden');
+                if (modalTitle) modalTitle.textContent = 'Daftar Akun Baru';
+                if (modalSub) modalSub.textContent = 'Buat akun agar catatan mutabaahmu aman dan bisa dibuka di mana saja.';
+                if (submitBtn) submitBtn.textContent = 'Daftar & Masuk';
+                if (switchText) switchText.textContent = 'Sudah punya akun?';
+                if (switchBtn) switchBtn.textContent = 'Masuk di Sini';
+            } else {
+                if (nameGroup) nameGroup.classList.add('hidden');
+                if (modalTitle) modalTitle.textContent = 'Masuk ke Akun Kamu';
+                if (modalSub) modalSub.textContent = 'Simpan catatan mutaba\'ah secara otomatis dan buka dari HP maupun laptop kapan saja.';
+                if (submitBtn) submitBtn.textContent = 'Masuk & Sinkronkan Data';
+                if (switchText) switchText.textContent = 'Belum punya akun?';
+                if (switchBtn) switchBtn.textContent = 'Daftar Akun Baru';
+            }
+        };
+
+        window.handleAuthSubmit = async function (e) {
+            e.preventDefault();
+            const emailEl = document.getElementById('auth-email');
+            const passEl = document.getElementById('auth-password');
+            const nameEl = document.getElementById('auth-name');
+            const email = emailEl ? emailEl.value : '';
+            const password = passEl ? passEl.value : '';
+            const name = nameEl ? nameEl.value : '';
+
+            try {
+                if (isRegisterMode) {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    if (name) {
+                        await updateProfile(cred.user, { displayName: name });
+                    }
+                    showToast('Berhasil mendaftar & masuk! 🎀', '✨');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast('Berhasil masuk akun! 🌸', '✨');
+                }
+                closeAuthModal();
+                updateAccountUI();
+            } catch (err) {
+                showToast('Gagal: ' + err.message, '⚠️');
+            }
+        };
+
+        function showToast(message, icon = '🎀') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'bg-ballet-card dark:bg-velvet-card text-ballet-text dark:text-velvet-text px-4 py-3 rounded-2xl border border-ballet-border dark:border-velvet-border shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-bounce transition-all';
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
